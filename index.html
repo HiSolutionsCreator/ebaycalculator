@@ -8,8 +8,8 @@
 
 .made-for-you {
     text-align: center;
-    padding: 25px;
-    margin: 25px auto;
+    padding: 15px 20px 8px;
+    margin: 10px auto;
     background: var(--lightblue-bg);
     color: var(--text);
     border-radius: 10px;
@@ -17,12 +17,13 @@
 
 .made-for-you h2 {
     font-size: 24px;
-    margin-bottom: 5px;
+    margin-bottom: 8px;
 }
 
 .made-for-you p {
     font-size: 18px;
-    line-height: 1.7;
+    line-height: 1.5;
+    margin: 5px 0;
 }    
     :root {
       --bg: #aad1f5;
@@ -751,5 +752,31 @@
 
     calculate();
   </script>
+  
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const forms = document.querySelectorAll("form");
+
+    forms.forEach(function(form) {
+        form.reset();
+
+        // Clear all text, number, date and other input fields
+        form.querySelectorAll("input, textarea").forEach(function(field) {
+            if (field.type !== "button" &&
+                field.type !== "submit" &&
+                field.type !== "reset" &&
+                field.type !== "hidden") {
+                if (field.type === "checkbox" ||
+                    field.type === "radio") {
+                    field.checked = false;
+                } else {
+                    field.value = "";
+                }
+            }
+        });
+    });
+});
+</script>
+
 </body>
 </html>
