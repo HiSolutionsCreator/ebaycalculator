@@ -556,7 +556,7 @@
         </div>
 
         <div class="actions">
-          <button type="button" class="secondary" id="resetBtn" onclick="resetCalc()">Reset Example</button>
+          <button type="button" class="secondary" id="resetBtn" onclick="clearForNewVisitor()">New Sale / Clear Calculator</button>
           <button type="button" class="secondary" id="copyBtn" onclick="copySummary()">Copy Summary</button>
         </div>
       </div>
@@ -704,6 +704,26 @@
       }
     }
 
+    // Clear customer-entered values so the seller can enter the next sale.
+    // Keep the standard tax and eBay fee presets selected.
+    function clearForNewVisitor() {
+      document.getElementById("soldPrice").value = "";
+      document.getElementById("shippingCharged").value = "";
+      document.getElementById("buyerState").selectedIndex = 0;
+      document.getElementById("taxRate").value = "6.20";
+      document.getElementById("shippingCost").value = "";
+      document.getElementById("categoryPreset").selectedIndex = 0;
+      document.getElementById("fvfRate").value = "13.60";
+      document.getElementById("adRate").value = "";
+      document.getElementById("supplierItemCost").value = "";
+      document.getElementById("supplierShipCost").value = "";
+
+      document.getElementById("supplierBody").classList.remove("open");
+      document.getElementById("supplierToggleBtn").textContent = "+ Show Supplier Cost";
+
+      calculate();
+    }
+
     function resetCalc() {
       document.getElementById("soldPrice").value = "38.99";
       document.getElementById("shippingCharged").value = "0.00";
@@ -715,6 +735,11 @@
       document.getElementById("adRate").value = "0.00";
       document.getElementById("supplierItemCost").value = "0.00";
       document.getElementById("supplierShipCost").value = "0.00";
+
+      // Start with the optional supplier section collapsed.
+      document.getElementById("supplierBody").classList.remove("open");
+      document.getElementById("supplierToggleBtn").textContent = "+ Show Supplier Cost";
+
       calculate();
     }
 
@@ -750,33 +775,16 @@
       }
     }
 
-    calculate();
+    // Start every fresh visit with blank order inputs.
+    clearForNewVisitor();
+
+    // Also clear inputs if the browser restores this page from its Back/Forward cache.
+    window.addEventListener("pageshow", function () {
+      clearForNewVisitor();
+    });
   </script>
   
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    const forms = document.querySelectorAll("form");
 
-    forms.forEach(function(form) {
-        form.reset();
-
-        // Clear all text, number, date and other input fields
-        form.querySelectorAll("input, textarea").forEach(function(field) {
-            if (field.type !== "button" &&
-                field.type !== "submit" &&
-                field.type !== "reset" &&
-                field.type !== "hidden") {
-                if (field.type === "checkbox" ||
-                    field.type === "radio") {
-                    field.checked = false;
-                } else {
-                    field.value = "";
-                }
-            }
-        });
-    });
-});
-</script>
 
 </body>
 </html>
